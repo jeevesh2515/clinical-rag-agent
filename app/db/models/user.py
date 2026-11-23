@@ -1,6 +1,7 @@
 """User ORM model."""
 
 from __future__ import annotations
+
 import json
 from datetime import datetime
 from typing import TYPE_CHECKING
@@ -48,10 +49,10 @@ class User(Base):
         DateTime(timezone=True), default=utcnow, onupdate=utcnow
     )
 
-    conversations: Mapped[list["Conversation"]] = relationship(
+    conversations: Mapped[list[Conversation]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
-    uploads: Mapped[list["Upload"]] = relationship(
+    uploads: Mapped[list[Upload]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
 

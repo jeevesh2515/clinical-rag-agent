@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, List
+from typing import Any
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -11,7 +11,13 @@ from sqlalchemy.orm import Session
 from app.agents.clinical_rag_agent import ClinicalRAGAgent
 from app.api.dependencies import get_agent
 from app.auth.routes import get_current_active_user
-from app.chat.models import ChatMessage, Conversation, ConversationSummary, NewConversationRequest, UpdateConversationRequest
+from app.chat.models import (
+    ChatMessage,
+    Conversation,
+    ConversationSummary,
+    NewConversationRequest,
+    UpdateConversationRequest,
+)
 from app.chat.repository import chat_repository
 from app.db import User as OrmUser
 from app.db import get_db
@@ -29,7 +35,7 @@ async def create_new_conversation(
     return chat_repository.create_conversation(db, current_user.id, request.title)
 
 
-@router.get("/conversations", response_model=List[ConversationSummary])
+@router.get("/conversations", response_model=list[ConversationSummary])
 async def list_user_conversations(
     current_user: OrmUser = Depends(get_current_active_user),
     db: Session = Depends(get_db),
@@ -72,7 +78,6 @@ async def delete_single_conversation(
 ):
     if not chat_repository.delete_conversation(db, conversation_id, current_user.id):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Conversation not found")
-    return
 
 
 @router.post("/conversations/{conversation_id}/message", response_model=ChatMessage)
@@ -113,11 +118,11 @@ async def add_message_to_conversation(
         model_id=query_request.model_id,
     )
 
-    citations_list: List[dict[str, Any]] = [
+    citations_list: list[dict[str, Any]] = [
         c.model_dump() if hasattr(c, "model_dump") else dict(c)
         for c in (agent_response.citations or [])
     ]
-    tool_trace_list: List[dict[str, Any]] = [
+    tool_trace_list: list[dict[str, Any]] = [
         t.model_dump() if hasattr(t, "model_dump") else dict(t)
         for t in (agent_response.tool_trace or [])
     ]

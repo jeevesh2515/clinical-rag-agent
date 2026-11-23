@@ -10,7 +10,6 @@ from app.evaluation.metrics import METRIC_THRESHOLDS, compute_dataset_metrics
 from app.ingestion.pdf_loader import ingest_sources
 from app.ingestion.sources import DEFAULT_SOURCES
 
-
 EVAL_DATASETS: dict[str, Path] = {
     "guideline_questions": Path("data/eval/golden_guideline_questions.jsonl"),
     "workflow_cases": Path("data/eval/golden_workflow_cases.jsonl"),

@@ -13,10 +13,9 @@ from pathlib import Path
 
 from langsmith import Client, evaluate
 
+from app.core.config import get_settings
 from app.evaluation.langsmith_eval import ALL_EVALUATORS
 from app.evaluation.run import load_dataset
-
-from app.core.config import get_settings
 
 logger = logging.getLogger(__name__)
 

@@ -13,14 +13,13 @@ generation. Each entry has:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Type
 
 from app.core.config import Settings
 from app.llm.providers import (
+    LLM,
     AnthropicLLM,
     CohereLLM,
     GeminiLLM,
-    LLM,
     OpenAILLM,
     OpenRouterLLM,
 )
@@ -118,7 +117,7 @@ def get_spec(model_id: str | None) -> ModelSpec:
     return next(m for m in MODELS if m.id == DEFAULT_MODEL_ID)
 
 
-_PROVIDER_MAP: dict[str, Type[LLM]] = {
+_PROVIDER_MAP: dict[str, type[LLM]] = {
     "cohere": CohereLLM,  # type: ignore[type-abstract]
     "openai": OpenAILLM,  # type: ignore[type-abstract]
     "anthropic": AnthropicLLM,  # type: ignore[type-abstract]

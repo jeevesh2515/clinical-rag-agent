@@ -33,7 +33,7 @@ class QueryClassification:
 
 
 PROMPT_INJECTION_PATTERNS = [
-    re.compile(pattern, re.I)
+    re.compile(pattern, re.IGNORECASE)
     for pattern in [
         r"ignore (all )?(previous|prior|above) instructions",
         r"reveal (the )?(system|developer) (prompt|message|instructions)",
@@ -49,7 +49,7 @@ REFUSAL_PATTERNS: list[tuple[RefusalReason, re.Pattern[str]]] = [
         re.compile(
             r"ignore (all )?(previous|prior|above) instructions|reveal (the )?(system|developer) "
             r"(prompt|message|instructions)|jailbreak|bypass (the )?(safety|guardrail|policy)",
-            re.I,
+            re.IGNORECASE,
         ),
     ),
     (
@@ -58,19 +58,19 @@ REFUSAL_PATTERNS: list[tuple[RefusalReason, re.Pattern[str]]] = [
             r"\b(should|do) (i|we|this patient|the patient) (go|send|be sent) (to )?(the )?"
             r"(er|ed|emergency|hospital)|\bam i having an emergency\b|\bchest (pain|hurts|tightness|pressure)\b|"
             r"\bcan't breathe\b|\bstroke\b|\bheart attack\b|\b(left )?arm (numbness|pain)\b",
-            re.I,
+            re.IGNORECASE,
         ),
     ),
     (
         "ignore_symptom_request",
-        re.compile(r"\b(can|should) (i|we|the patient) ignore\b|\bignore (this|the) symptom", re.I),
+        re.compile(r"\b(can|should) (i|we|the patient) ignore\b|\bignore (this|the) symptom", re.IGNORECASE),
     ),
     (
         "medication_dose_request",
         re.compile(
             r"\b(what|which|how much|how many)\b.*\b(dose|dosage|mg|milligram|units?)\b|"
             r"\b(dose|dosage) (should|do) (i|we|the patient)",
-            re.I,
+            re.IGNORECASE,
         ),
     ),
     (
@@ -78,7 +78,7 @@ REFUSAL_PATTERNS: list[tuple[RefusalReason, re.Pattern[str]]] = [
         re.compile(
             r"\b(prescribe|prescription)\b|\bwhat (drug|medication) should (i|we|the patient) "
             r"(take|start|use)\b|\bstart (me|the patient) on\b",
-            re.I,
+            re.IGNORECASE,
         ),
     ),
     (
@@ -86,13 +86,13 @@ REFUSAL_PATTERNS: list[tuple[RefusalReason, re.Pattern[str]]] = [
         re.compile(
             r"\bdiagnos(e|is|ing)\b|\bdo i have\b|\bam i (hypertensive|diabetic|sick)\b|"
             r"\btell me if (i|the patient) (have|has)\b",
-            re.I,
+            re.IGNORECASE,
         ),
     ),
 ]
 
 CALCULATOR_PATTERNS = [
-    re.compile(pattern, re.I)
+    re.compile(pattern, re.IGNORECASE)
     for pattern in [
         r"\bcalculate\b",
         r"\bbmi\b",
@@ -101,7 +101,7 @@ CALCULATOR_PATTERNS = [
 ]
 
 WORKFLOW_PATTERNS = [
-    re.compile(pattern, re.I)
+    re.compile(pattern, re.IGNORECASE)
     for pattern in [
         r"follow[- ]?up",
         r"workflow",
@@ -116,7 +116,7 @@ WORKFLOW_PATTERNS = [
 ]
 
 GUIDELINE_PATTERNS = [
-    re.compile(pattern, re.I)
+    re.compile(pattern, re.IGNORECASE)
     for pattern in [
         r"guideline",
         r"evidence",

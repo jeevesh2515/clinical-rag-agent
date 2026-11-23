@@ -2,7 +2,6 @@ from sqlalchemy import create_engine, text
 
 from app.core.config import Settings
 
-
 # Demo workflow-reference rows are seeded once per process. Pre-existing
 # keys are intentionally ignored on both SQLite ("INSERT OR IGNORE") and
 # PostgreSQL ("ON CONFLICT DO NOTHING") so the function is safe to call

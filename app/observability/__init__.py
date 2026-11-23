@@ -5,8 +5,8 @@ and the in-flight HTTP request gauge. Every other package imports metrics from
 here so labels stay consistent across the codebase.
 """
 from app.observability.metrics import (
-    HTTP_REQUESTS_IN_FLIGHT,
     HTTP_REQUEST_DURATION_SECONDS,
+    HTTP_REQUESTS_IN_FLIGHT,
     LLM_CACHE_HITS_TOTAL,
     LLM_CACHE_MISSES_TOTAL,
     LLM_FAILURES_TOTAL,

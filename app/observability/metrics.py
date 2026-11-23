@@ -40,7 +40,7 @@ except ImportError:  # pragma: no cover - e.g. Vercel serverless runtime
         def __init__(self, *args, **kwargs):
             pass
 
-        def labels(self, *args, **kwargs) -> "_NoOpMetric":
+        def labels(self, *args, **kwargs) -> _NoOpMetric:
             return self
 
         def inc(self, *args, **kwargs) -> None:

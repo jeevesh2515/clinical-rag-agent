@@ -52,8 +52,8 @@ UPLOAD_ROOT = Path(os.environ.get("UPLOAD_DIR", "data/uploads"))
 _storage_backend: object | None = None
 _storage_choice: str = "local"
 try:
-    from app.storage.factory import build_storage
     from app.core.config import get_settings as _get_settings
+    from app.storage.factory import build_storage
 
     _settings = _get_settings()
     _storage_choice = _settings.storage_backend
@@ -156,8 +156,9 @@ def _safe_filename(name: str) -> str:
 
 def _extract_pdf_text(body: bytes) -> str:
     try:
-        from pypdf import PdfReader  # local import to avoid mandatory dep at startup
         from io import BytesIO
+
+        from pypdf import PdfReader  # local import to avoid mandatory dep at startup
     except ImportError as exc:  # pragma: no cover
         raise HTTPException(status_code=500, detail=f"PDF support missing: {exc}") from exc
     try:
@@ -307,4 +308,3 @@ async def delete_upload(
     db.commit()
 
     _delete_stored(row.storage_path)
-    return

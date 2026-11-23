@@ -36,9 +36,9 @@ from app.auth.security import (
     get_password_hash,
     verify_password,
 )
+from app.core.rate_limiter import limiter
 from app.db import User as OrmUser
 from app.db import get_db
-from app.core.rate_limiter import limiter
 
 router = APIRouter()
 

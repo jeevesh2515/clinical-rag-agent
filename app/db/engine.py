@@ -8,16 +8,15 @@ from __future__ import annotations
 
 import os
 import threading
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Iterator
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.config import get_settings
 from app.db.models import Base
-
 
 # ─── Module-level lazy singletons ────────────────────────────────────────────
 # These are recreated by ``reset_engine_for_tests()`` so each test can use
@@ -177,9 +176,8 @@ SessionLocal = _SessionLocalFactory()
 def _add_column_if_missing(engine, table: str, column: str, col_type: str) -> None:
     """Best-effort ALTER TABLE ... ADD COLUMN IF NOT EXISTS."""
     try:
-        with engine.connect() as conn:
-            with conn.begin():
-                conn.execute(text(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {col_type}"))
+        with engine.connect() as conn, conn.begin():
+            conn.execute(text(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {col_type}"))
     except Exception:
         # Already exists, unsupported syntax, or no privileges — ignore safely.
         pass

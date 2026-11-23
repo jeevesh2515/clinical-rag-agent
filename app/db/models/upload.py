@@ -29,7 +29,7 @@ class Upload(Base):
     chunk_count: Mapped[int] = mapped_column(Integer, default=0)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
-    user: Mapped["User"] = relationship(back_populates="uploads")  # noqa: F821
+    user: Mapped[User] = relationship(back_populates="uploads")  # noqa: F821
 
     def to_dict(self) -> dict:
         return {

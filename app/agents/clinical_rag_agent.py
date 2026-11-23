@@ -2,23 +2,22 @@ import logging
 from typing import Any, Literal, NotRequired, Required, TypedDict, cast
 from uuid import uuid4
 
-from app.core.latency import Timer
-
 from langgraph.graph import END, StateGraph
 
 from app.agents.citation_validator import build_citations, unsupported_claims_detected
+from app.cases.models import SyntheticCase
+from app.cases.repository import CaseRepository
 from app.core.config import Settings
-from app.observability.metrics import (
-    record_llm_call,
-    record_safety_refusal,
-)
+from app.core.latency import Timer
 from app.llm import (
-    ChatMessage as LLMChatMessage,
     LLM,
     ProviderError,
     ProviderNotConfiguredError,
     get_llm,
     get_spec,
+)
+from app.llm import (
+    ChatMessage as LLMChatMessage,
 )
 from app.models import (
     Citation,
@@ -33,13 +32,20 @@ from app.models import (
     SafetyFlags,
     ToolTrace,
 )
+from app.observability.metrics import (
+    record_llm_call,
+    record_safety_refusal,
+)
 from app.okf.interface import KnowledgeInterface
-from app.retrieval.reranker import Reranker
 from app.personalization import personal_index
+from app.retrieval.reranker import Reranker
 from app.safety.classifier import QueryIntent, RefusalReason, classify_query, refusal_message
-from app.cases.models import SyntheticCase
-from app.cases.repository import CaseRepository
-from app.tools.calculator import calculate_bmi, calculate_egfr, calculate_map, calculate_pulse_pressure
+from app.tools.calculator import (
+    calculate_bmi,
+    calculate_egfr,
+    calculate_map,
+    calculate_pulse_pressure,
+)
 from app.tools.care_gap_checker import check_care_gaps, generate_follow_up_plan
 from app.tools.db_lookup import lookup_workflow_reference
 from app.tools.web_search import web_search

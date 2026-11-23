@@ -23,8 +23,8 @@ class Conversation(Base):
         DateTime(timezone=True), default=utcnow, onupdate=utcnow
     )
 
-    user: Mapped["User"] = relationship(back_populates="conversations")  # noqa: F821
-    messages: Mapped[list["Message"]] = relationship(
+    user: Mapped[User] = relationship(back_populates="conversations")  # noqa: F821
+    messages: Mapped[list[Message]] = relationship(
         back_populates="conversation",
         cascade="all, delete-orphan",
         order_by="Message.created_at",
@@ -53,4 +53,4 @@ class Message(Base):
         DateTime(timezone=True), default=utcnow, index=True
     )
 
-    conversation: Mapped["Conversation"] = relationship(back_populates="messages")  # noqa: F821
+    conversation: Mapped[Conversation] = relationship(back_populates="messages")

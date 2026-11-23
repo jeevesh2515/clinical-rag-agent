@@ -13,8 +13,8 @@ Zero-install run directly from GitHub via uv:
     uv run https://raw.githubusercontent.com/jeevesh2515/clinical-rag-agent/main/clinical-rag-mcp/server.py
 """
 
-import os
 import json
+import os
 
 import httpx
 
@@ -42,7 +42,9 @@ def _annotations(title, *, read_only=True, destructive=False, idempotent=True,
     mcp 1.x uses camelCase (readOnlyHint); mcp 2.x uses snake_case.
     """
     fields = ToolAnnotations.model_fields
-    pick = lambda camel, snake: camel if camel in fields else snake  # noqa: E731
+
+    def pick(camel, snake):
+        return camel if camel in fields else snake
     return ToolAnnotations(
         **{
             "title": title,

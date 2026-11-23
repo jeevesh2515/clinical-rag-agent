@@ -1,8 +1,7 @@
 import json
-from dataclasses import dataclass, asdict
-from datetime import datetime, timezone
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
 from pathlib import Path
-
 
 DEFAULT_MANIFEST_DIR = Path("data/source_documents/manifests")
 
@@ -34,7 +33,7 @@ class IngestionManifest:
 
 
 def build_manifest_id() -> str:
-    return datetime.now(timezone.utc).strftime("ingest-%Y%m%dT%H%M%S")
+    return datetime.now(UTC).strftime("ingest-%Y%m%dT%H%M%S")
 
 
 def save_manifest(

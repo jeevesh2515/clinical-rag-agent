@@ -6,7 +6,6 @@ from app.core.config import get_settings
 from app.okf.interface import KnowledgeInterface
 from app.retrieval.store import create_store
 
-
 _OKF_ROOT = Path(__file__).resolve().parent.parent.parent / "hypertension-okf"
 
 

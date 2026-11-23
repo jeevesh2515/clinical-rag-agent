@@ -3,7 +3,6 @@ import math
 import re
 from collections import Counter, defaultdict
 
-
 TOKEN_PATTERN = re.compile(r"[a-zA-Z0-9]+")
 
 

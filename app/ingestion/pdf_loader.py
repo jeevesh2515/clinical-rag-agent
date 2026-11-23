@@ -3,7 +3,7 @@ import ipaddress
 import logging
 import os
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -107,7 +107,7 @@ def extract_pdf_chunks(source: IngestSource, pdf_path: Path) -> list[TextChunk]:
             f"Unable to parse PDF for source {source.source_id}"
         ) from exc
     chunks: list[TextChunk] = []
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     for page_number, page in enumerate(reader.pages, start=1):
         page_text = page.extract_text() or ""
         chunks.extend(
@@ -133,7 +133,7 @@ def extract_pdf_chunks(source: IngestSource, pdf_path: Path) -> list[TextChunk]:
 def ingest_sources(sources: list[IngestSource]) -> IngestResult:
     all_chunks: list[TextChunk] = []
     entries: list[ManifestEntry] = []
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
 
     for source in sources:
         try:

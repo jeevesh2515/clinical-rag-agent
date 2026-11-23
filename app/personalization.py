@@ -25,8 +25,8 @@ chunks from disk via ``PersonalIndex.rebuild_for_user``.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import asdict
-from typing import Iterable
 
 from sqlalchemy.orm import Session
 
@@ -177,8 +177,8 @@ _personal_index: PersonalIndex | None = None
 def _get_personal_index() -> PersonalIndex:
     global _personal_index
     if _personal_index is None:
-        from app.retrieval.embeddings import EmbeddingClient
         from app.core.config import get_settings
+        from app.retrieval.embeddings import EmbeddingClient
 
         _personal_index = PersonalIndex(EmbeddingClient(get_settings()))
     return _personal_index

@@ -7,12 +7,11 @@ conversations and messages survive process restarts.
 from __future__ import annotations
 
 import json
-from typing import List, Optional
 from uuid import uuid4
 
 from sqlalchemy.orm import Session
 
-from app.chat.models import Conversation, ConversationSummary, ChatMessage
+from app.chat.models import ChatMessage, Conversation, ConversationSummary
 from app.db import Conversation as OrmConversation
 from app.db import Message as OrmMessage
 from app.db import utcnow
@@ -51,7 +50,7 @@ class ChatRepository:
     """Persistence operations for conversations + messages."""
 
     def create_conversation(
-        self, db: Session, user_id: str, title: Optional[str] = None
+        self, db: Session, user_id: str, title: str | None = None
     ) -> Conversation:
         new_conv = OrmConversation(
             id=str(uuid4()),
@@ -67,7 +66,7 @@ class ChatRepository:
 
     def get_conversation(
         self, db: Session, conversation_id: str, user_id: str
-    ) -> Optional[Conversation]:
+    ) -> Conversation | None:
         conv = (
             db.query(OrmConversation)
             .filter(OrmConversation.id == conversation_id)
@@ -83,7 +82,7 @@ class ChatRepository:
         )
         return _conv_to_model(conv, messages)
 
-    def list_conversations(self, db: Session, user_id: str) -> List[ConversationSummary]:
+    def list_conversations(self, db: Session, user_id: str) -> list[ConversationSummary]:
         rows = (
             db.query(OrmConversation)
             .filter(OrmConversation.user_id == user_id)
@@ -97,7 +96,7 @@ class ChatRepository:
 
     def add_message(
         self, db: Session, conversation_id: str, user_id: str, message: ChatMessage
-    ) -> Optional[Conversation]:
+    ) -> Conversation | None:
         conv = (
             db.query(OrmConversation)
             .filter(OrmConversation.id == conversation_id)
@@ -128,7 +127,7 @@ class ChatRepository:
 
     def add_messages(
         self, db: Session, conversation_id: str, user_id: str, messages: list[ChatMessage]
-    ) -> Optional[Conversation]:
+    ) -> Conversation | None:
         """Persist one complete chat turn atomically.
 
         A failed model invocation must not leave an orphan user message that
@@ -170,7 +169,7 @@ class ChatRepository:
 
     def update_conversation_title(
         self, db: Session, conversation_id: str, user_id: str, new_title: str
-    ) -> Optional[Conversation]:
+    ) -> Conversation | None:
         conv = (
             db.query(OrmConversation)
             .filter(OrmConversation.id == conversation_id)

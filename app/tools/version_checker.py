@@ -1,6 +1,8 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from app.ingestion.source_registry import build_source_registry
+
+
 def check_source_freshness(store: object) -> list[dict]:
     """Check each indexed source and flag if it may be outdated.
 
@@ -8,7 +10,7 @@ def check_source_freshness(store: object) -> list[dict]:
     review_date, effective_date, and a freshness status.
     """
     sources = build_source_registry(store)
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     results: list[dict] = []
 
     for source in sources:

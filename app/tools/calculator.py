@@ -23,8 +23,8 @@ def _try_float(value: str, min_v: float, max_v: float) -> float | None:
 
 
 def calculate_bmi(question: str) -> str | None:
-    kg_m = re.search(r"(\d+(?:\.\d+)?)\s*kg", question, flags=re.I)
-    metres_m = re.search(r"(\d+(?:\.\d+)?)\s*m(?:etre|eter)?s?\b", question, flags=re.I)
+    kg_m = re.search(r"(\d+(?:\.\d+)?)\s*kg", question, flags=re.IGNORECASE)
+    metres_m = re.search(r"(\d+(?:\.\d+)?)\s*m(?:etre|eter)?s?\b", question, flags=re.IGNORECASE)
     if not kg_m or not metres_m:
         return None
     weight = _try_float(kg_m.group(1), _MIN_KG, _MAX_KG)
@@ -36,7 +36,7 @@ def calculate_bmi(question: str) -> str | None:
 
 
 def calculate_map(question: str) -> str | None:
-    bp_pair = re.search(r"(?:bp|blood\s*pressure)?\s*(\d+)\s*(?:/|over)\s*(\d+)", question, flags=re.I)
+    bp_pair = re.search(r"(?:bp|blood\s*pressure)?\s*(\d+)\s*(?:/|over)\s*(\d+)", question, flags=re.IGNORECASE)
     if not bp_pair:
         return None
     sys_val = _try_float(bp_pair.group(1), _MIN_BP, _MAX_BP)
@@ -48,7 +48,7 @@ def calculate_map(question: str) -> str | None:
 
 
 def calculate_pulse_pressure(question: str) -> str | None:
-    bp_pair = re.search(r"(?:bp|blood\s*pressure)?\s*(\d+)\s*(?:/|over)\s*(\d+)", question, flags=re.I)
+    bp_pair = re.search(r"(?:bp|blood\s*pressure)?\s*(\d+)\s*(?:/|over)\s*(\d+)", question, flags=re.IGNORECASE)
     if not bp_pair:
         return None
     sys_val = _try_float(bp_pair.group(1), _MIN_BP, _MAX_BP)
@@ -85,7 +85,7 @@ def calculate_egfr(question: str) -> str | None:
     creat_m = re.search(
         r"(\d+(?:\.\d+)?)\s*(mg/dL|mg/dl|umol/L|umol/l|µmol/L)",
         question,
-        flags=re.I,
+        flags=re.IGNORECASE,
     )
     if not creat_m:
         return None
@@ -101,11 +101,11 @@ def calculate_egfr(question: str) -> str | None:
             return None
         scr_mgdl = raw / 88.42  # Convert µmol/L to mg/dL
 
-    age_m = re.search(r"(\d+)\s*[-]?\s*(?:years?|yrs?|yo|year[ -]old)", question, flags=re.I)
+    age_m = re.search(r"(\d+)\s*[-]?\s*(?:years?|yrs?|yo|year[ -]old)", question, flags=re.IGNORECASE)
     age_val = _try_float(age_m.group(1), _MIN_AGE, _MAX_AGE) if age_m else None
     if age_val is None:
         return None  # eGFR requires age
-    is_female = bool(re.search(r"\bfemale\b|\bwoman\b|\b[Ff]\b", question, flags=re.I))
+    is_female = bool(re.search(r"\bfemale\b|\bwoman\b|\b[Ff]\b", question, flags=re.IGNORECASE))
 
     egfr = _ckd_epi(scr_mgdl, age_val, is_female)
     return f"eGFR (CKD-EPI) = {egfr:.0f} mL/min/1.73m²"

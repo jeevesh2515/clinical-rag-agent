@@ -3,6 +3,8 @@ from urllib.parse import urlparse
 from app.ingestion.manifest import DEFAULT_MANIFEST_DIR, list_manifests, load_manifest
 from app.ingestion.sources import DEFAULT_SOURCES
 from app.models import SourceMetadata
+
+
 def _domain_from_url(url: str) -> str:
     parsed = urlparse(url)
     return parsed.netloc or ""

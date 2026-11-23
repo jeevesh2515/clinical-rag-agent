@@ -19,15 +19,15 @@ from app.db.models import Base, Conversation, Message, Upload, User, utcnow
 
 __all__ = [
     "Base",
-    "bootstrap",
     "Conversation",
-    "get_db",
-    "init_db",
     "Message",
-    "reset_engine_for_tests",
-    "session_scope",
     "SessionLocal",
     "Upload",
     "User",
+    "bootstrap",
+    "get_db",
+    "init_db",
+    "reset_engine_for_tests",
+    "session_scope",
     "utcnow",
 ]

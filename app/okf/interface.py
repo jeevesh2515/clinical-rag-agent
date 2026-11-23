@@ -1,7 +1,6 @@
 import logging
 import time
 from pathlib import Path
-
 from typing import Any
 
 from app.okf.models import KnowledgeResult, OKFDocument, RAGResult, RouterDecision

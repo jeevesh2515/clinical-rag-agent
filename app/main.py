@@ -7,10 +7,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from starlette.middleware.base import BaseHTTPMiddleware
-
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
+from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.api.routes import router
 from app.core.config import get_settings
@@ -33,7 +32,8 @@ async def lifespan(app: FastAPI):
     """
     import logging as _logging
 
-    from app.db import SessionLocal, bootstrap as _bootstrap_db
+    from app.db import SessionLocal
+    from app.db import bootstrap as _bootstrap_db
     from app.personalization import personal_index
 
     # 1. Initialise SQLite + ORM tables. Safe to call repeatedly.
@@ -199,8 +199,9 @@ async def attach_optional_user(request: Request, call_next):
     if auth_header.lower().startswith("bearer "):
         token = auth_header.split(" ", 1)[1].strip()
         try:
-            from app.auth.security import decode_access_token  # noqa: E402
-            from app.db import SessionLocal as _SessionLocal, User as _User  # noqa: E402
+            from app.auth.security import decode_access_token
+            from app.db import SessionLocal as _SessionLocal
+            from app.db import User as _User
             payload = decode_access_token(token)
             if payload:
                 uid = payload.get("uid")

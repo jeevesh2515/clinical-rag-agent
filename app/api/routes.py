@@ -4,23 +4,30 @@ from pathlib import Path
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import StreamingResponse
-from app.auth.routes import router as auth_router
-from app.chat.routes import router as chat_router
-from app.uploads.routes import router as uploads_router
 
 from app.agents.clinical_rag_agent import ClinicalRAGAgent
 from app.api.dependencies import get_agent, get_knowledge_interface, get_store
+from app.auth.routes import router as auth_router
 from app.cases.synthetic_cases import list_cases
+from app.chat.routes import router as chat_router
 from app.core.config import get_settings
+from app.core.rate_limiter import limiter
 from app.evaluation.run import run_full_evaluation
 from app.ingestion.manifest import IngestionManifest, build_manifest_id, save_manifest
 from app.ingestion.pdf_loader import ingest_sources
 from app.ingestion.source_registry import build_source_registry
 from app.ingestion.sources import DEFAULT_SOURCES
-from app.models import ApiErrorResponse, IngestRequest, IngestResponse, QueryRequest, QueryResponse, SourcesResponse
-from app.okf.interface import KnowledgeInterface
 from app.llm import DEFAULT_MODEL_ID, list_models_for_api
-from app.core.rate_limiter import limiter
+from app.models import (
+    ApiErrorResponse,
+    IngestRequest,
+    IngestResponse,
+    QueryRequest,
+    QueryResponse,
+    SourcesResponse,
+)
+from app.okf.interface import KnowledgeInterface
+from app.uploads.routes import router as uploads_router
 
 router = APIRouter()
 router.include_router(auth_router, prefix="/auth", tags=["Authentication"])

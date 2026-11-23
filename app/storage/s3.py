@@ -25,7 +25,7 @@ class S3Storage:
                 import boto3
 
                 self._client = boto3.client("s3", region_name=self.region)
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 logger.error("s3_client_init_failed err=%s", exc)
                 raise
         return self._client

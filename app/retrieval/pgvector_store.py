@@ -39,13 +39,11 @@ class PgVectorStore:
     def _init_schema(self) -> None:
         # Execute each DDL statement in its own connection + transaction block
         # so PostgreSQL exceptions (like index unsupported) don't abort the entire connection.
-        with self._engine.connect() as conn:
-            with conn.begin():
-                conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
+        with self._engine.connect() as conn, conn.begin():
+            conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
 
-        with self._engine.connect() as conn:
-            with conn.begin():
-                conn.execute(text("""
+        with self._engine.connect() as conn, conn.begin():
+            conn.execute(text("""
                     CREATE TABLE IF NOT EXISTS chunk_vectors (
                         id SERIAL PRIMARY KEY,
                         chunk_id VARCHAR(255) UNIQUE NOT NULL,
@@ -68,26 +66,23 @@ class PgVectorStore:
                     )
                 """))
 
-        with self._engine.connect() as conn:
-            with conn.begin():
-                conn.execute(text("""
+        with self._engine.connect() as conn, conn.begin():
+            conn.execute(text("""
                     CREATE INDEX IF NOT EXISTS idx_chunk_vectors_chunk_id
                     ON chunk_vectors (chunk_id)
                 """))
 
         try:
-            with self._engine.connect() as conn:
-                with conn.begin():
-                    conn.execute(text("""
+            with self._engine.connect() as conn, conn.begin():
+                conn.execute(text("""
                         CREATE INDEX IF NOT EXISTS idx_chunk_vectors_embedding
                         ON chunk_vectors USING hnsw (embedding vector_cosine_ops)
                         WITH (m = 16, ef_construction = 64)
                     """))
         except Exception:
             try:
-                with self._engine.connect() as conn:
-                    with conn.begin():
-                        conn.execute(text("""
+                with self._engine.connect() as conn, conn.begin():
+                    conn.execute(text("""
                             CREATE INDEX IF NOT EXISTS idx_chunk_vectors_embedding
                             ON chunk_vectors USING ivfflat (embedding vector_cosine_ops)
                             WITH (lists = 100)

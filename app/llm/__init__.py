@@ -1,10 +1,10 @@
 """LLM module — provider abstractions and the model registry."""
 from app.llm.providers import (
+    LLM,
     AnthropicLLM,
     ChatMessage,
     CohereLLM,
     GeminiLLM,
-    LLM,
     OpenAILLM,
     OpenRouterLLM,
     ProviderError,
@@ -19,13 +19,13 @@ from app.llm.registry import (
 )
 
 __all__ = [
+    "DEFAULT_MODEL_ID",
+    "LLM",
+    "MODELS",
     "AnthropicLLM",
     "ChatMessage",
     "CohereLLM",
-    "DEFAULT_MODEL_ID",
     "GeminiLLM",
-    "LLM",
-    "MODELS",
     "OpenAILLM",
     "OpenRouterLLM",
     "ProviderError",

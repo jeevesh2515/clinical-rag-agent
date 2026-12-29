@@ -397,7 +397,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
                 <div className="space-y-3 sm:space-y-4">
                   <span className="material-symbols-outlined text-3xl sm:text-4xl text-clinical-black dark:text-emerald-400">security</span>
                   <h3 className="font-headline-lg text-lg sm:text-headline-lg font-black uppercase text-clinical-black dark:text-white">Safety Guardrails</h3>
-                  <p className="text-on-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-body-md">A triage step is designed to refuse emergency, unsafe and off-topic requests before the model answers.</p>
+                  <p className="text-on-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-body-md">A rule-based triage step refuses recognised diagnosis, prescribing, dosing and emergency requests before the model answers. It can miss some phrasings.</p>
                 </div>
               </div>
 
@@ -455,7 +455,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
                     </h2>
 
                     <p className="text-on-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-sm leading-relaxed">
-                      Wire deterministic clinical calculators and live guideline RAG directly into Claude Code, Cursor, Windsurf, or any agent in 1 terminal command.
+                      Wire deterministic clinical calculators and guideline RAG directly into Claude Code, Cursor, Windsurf, or any agent in 1 terminal command.
                     </p>
                   </div>
 
@@ -535,7 +535,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
                             <span className="material-symbols-outlined text-[12px]">neurology</span>
                             Agent
                           </span>
-                          <span className="text-[10px] font-code-sm text-slate-400">Live Agent</span>
+                          <span className="text-[10px] font-code-sm text-slate-400">Agent</span>
                         </div>
                         <div className="font-bold text-xs sm:text-[13px] text-clinical-black dark:text-white uppercase font-headline-md leading-tight">
                           Evidence Retrieval
@@ -545,7 +545,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
                         </div>
                       </div>
                       <p className="text-[11px] text-on-surface-variant dark:text-slate-400 leading-snug mt-1.5">
-                        Live guideline synthesis across NICE, ACC & JNC8.
+                        Guideline synthesis across NICE, ACC & JNC8.
                       </p>
                     </div>
                   </div>
@@ -916,7 +916,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
               <li><a className="hover:text-brand-accent hover:underline transition-all" href="https://github.com/jeevesh2515/clinical-rag-agent#api-reference" target="_blank" rel="noreferrer">API Reference</a></li>
               <li><a className="hover:text-brand-accent hover:underline transition-all" href="https://github.com/jeevesh2515/clinical-rag-agent#architecture" target="_blank" rel="noreferrer">System Architecture</a></li>
               <li><a className="hover:text-brand-accent hover:underline transition-all" href="https://github.com/jeevesh2515/clinical-rag-agent/blob/main/hypertension-okf/INDEX.md" target="_blank" rel="noreferrer">OKF Documentation</a></li>
-              <li><a className="hover:text-brand-accent hover:underline transition-all" href="https://github.com/jeevesh2515/clinical-rag-agent#security--safety" target="_blank" rel="noreferrer">Security Whitepaper</a></li>
+              <li><a className="hover:text-brand-accent hover:underline transition-all" href="https://github.com/jeevesh2515/clinical-rag-agent#security--safety" target="_blank" rel="noreferrer">Security &amp; Safety</a></li>
             </ul>
           </div>
           <div className="space-y-3 sm:space-y-6">
@@ -924,7 +924,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
             <ul className="space-y-2 sm:space-y-3 font-body-sm text-xs sm:text-body-sm text-on-surface-variant dark:text-slate-400">
               <li><a className="hover:text-brand-accent hover:underline transition-all" href="https://github.com/jeevesh2515/clinical-rag-agent/blob/main/PRIVACY.md" target="_blank" rel="noreferrer">Privacy Policy</a></li>
               <li><a className="hover:text-brand-accent hover:underline transition-all" href="https://github.com/jeevesh2515/clinical-rag-agent/blob/main/TERMS.md" target="_blank" rel="noreferrer">Terms of Service</a></li>
-              <li><a className="hover:text-brand-accent hover:underline transition-all" href="https://github.com/jeevesh2515/clinical-rag-agent/blob/main/GDPR.md" target="_blank" rel="noreferrer">GDPR Compliance</a></li>
+              <li><a className="hover:text-brand-accent hover:underline transition-all" href="https://github.com/jeevesh2515/clinical-rag-agent/blob/main/GDPR.md" target="_blank" rel="noreferrer">GDPR Notice</a></li>
               <li><a className="hover:text-brand-accent hover:underline transition-all" href="https://github.com/jeevesh2515/clinical-rag-agent/blob/main/ETHICS.md" target="_blank" rel="noreferrer">Ethics Statement</a></li>
             </ul>
           </div>

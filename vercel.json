@@ -36,7 +36,7 @@
       }
     },
     {
-      "src": "/(robots\\.txt|sitemap\\.xml)",
+      "src": "/(robots\\.txt|sitemap\\.xml|googleb94b9f7998852955\\.html)",
       "dest": "frontend/dist/$1"
     },
     {

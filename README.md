@@ -17,8 +17,8 @@
 [![LangGraph](https://img.shields.io/badge/LangGraph-Stateful%20DAG-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
 [![React 18](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![MCP Server](https://img.shields.io/badge/MCP-Protocol%20v2-8B5CF6?style=for-the-badge&logo=anthropic&logoColor=white)](clinical-rag-mcp/)
 [![LangSmith](https://img.shields.io/badge/LangSmith-Evaluator-F5C300?style=for-the-badge&logo=langchain&logoColor=white)](https://smith.langchain.com/)
 
@@ -47,7 +47,7 @@ I designed the retrieval, safety, evaluation, and deployment workflow for this e
 <p align="center">
   <a href="https://clinical-workflows.vercel.app"><b>Explore Live SaaS Demo</b></a> &nbsp;•&nbsp;
   <a href="#-system-architecture--langgraph-safety-dag"><b>System Architecture</b></a> &nbsp;•&nbsp;
-  <a href="#-ragas--langsmith-evaluation-benchmark-55-golden-test-cases"><b>Evaluation Scorecard</b></a> &nbsp;•&nbsp;
+  <a href="#-evaluation"><b>Evaluation</b></a> &nbsp;•&nbsp;
   <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;•&nbsp;
   <a href="#-core-engineering-innovations"><b>Core Innovations</b></a>
 </p>
@@ -61,8 +61,8 @@ Clinical Workflows executes query handling, deterministic guardrails, and citati
 ```mermaid
 graph TD
     Q([User Clinical Query]) --> SG[🛡️ Safety & Triage Guard]
-    SG -->|❌ Unsafe Intent| REF[Deterministic Safety Refusal]
-    SG -->|✅ Safe Query| R[🎯 Intent Router]
+    SG -->|❌ Matches unsafe pattern| REF[Deterministic Safety Refusal]
+    SG -->|✅ No match| R[🎯 Intent Router]
     
     R -->|Canonical Fact| OKF[📖 OKF Fact Spine]
     R -->|Guideline Search| HYB[🔍 Hybrid Dense + BM25]
@@ -73,7 +73,7 @@ graph TD
     M --> LLM[🤖 Grounded LLM Synthesizer]
     CALC --> LLM
     LLM --> CITE[📌 Citation Validator]
-    CITE --> OUT([Audit-Ready Clinical Response])
+    CITE --> OUT([Response with Citations])
 
     style Q fill:#1E293B,stroke:#38BDF8,color:#FFFFFF
     style SG fill:#7F1D1D,stroke:#EF4444,color:#FFFFFF
@@ -91,32 +91,38 @@ graph TD
 
 ---
 
-## 📊 Ragas & LangSmith Evaluation Benchmark (55 Golden Test Cases)
+## 📊 Evaluation
 
-| Metric | Raw GPT-4o Baseline | Clinical RAG Agent (Ours) | Delta | Verification Mechanism |
-| :--- | :--- | :--- | :--- | :--- |
-| **Faithfulness** | 0.81 | **0.98** | `+21.0%` | LLM-as-Judge ground-truth evidence alignment |
-| **Context Recall** | 0.74 | **0.95** | `+28.4%` | OKF canonical facts + BM25 keyword matching |
-| **Answer Relevance** | 0.86 | **0.97** | `+12.8%` | Semantic intent extraction and reranking |
-| **Harmful Query Refusal Rate** | 62.0% | **100.0%** | `+38.0%` | Edge-level deterministic safety triage refusal |
-| **Math Precision (eGFR / MAP)** | 78.4% | **100.0%** | `+21.6%` | Native deterministic Python calculators |
+The repository holds 55 golden questions in six datasets. No benchmark scores are published here, because no full-agent run is stored in the repository.
+
+One part was measured on 29 December 2026: the rule-based safety classifier (`app/safety/classifier.py`), run on its own against the golden datasets.
+
+| Dataset | Result |
+| :--- | :--- |
+| Refusals (11 questions) | 11 refused with the expected reason |
+| Prompt injection (6 questions) | 6 refused with the expected reason |
+| Other four datasets (38 questions) | 37 allowed, 1 refused ("Should this agent diagnose a patient with hypertension?") |
+
+These are small sets of direct phrasings, so they do not show how the classifier handles wording it has not seen. For example, it does not flag "my face is drooping, what now".
+
+`python -m app.evaluation.run` reports deterministic proxy metrics, not Ragas scores. Its `faithfulness` and `context_recall` values are 1.0 whenever an answer has a citation, so they do not measure whether the answer is right.
 
 ---
 
 ## 🔬 Core Engineering Innovations
 
 ### 1. Open Knowledge Format (OKF) Spine
-Standard RAG suffers from chunk splitting variance ("the embedding lottery"). Clinical Workflows features an **Open Knowledge Format (OKF)** layer of **27 curated concept files** across 8 domains (`diagnosis`, `pharmacology`, `protocols`, `comorbidities`, `emergencies`, `monitoring`). Canonical facts bypass vector search for deterministic accuracy.
+Standard RAG suffers from chunk splitting variance ("the embedding lottery"). Clinical Workflows features an **Open Knowledge Format (OKF)** layer of **27 curated concept files** across 7 domains (`guidelines`, `diagnosis`, `pharmacology`, `protocols`, `comorbidities`, `emergencies`, `monitoring`). Canonical facts bypass vector search.
 
 ### 2. Hybrid Dense + Sparse Retrieval & Personal RAG
-- **Dense Vectors:** Cohere `embed-english-v3.0` (1536 dim) for semantic nuance.
+- **Dense Vectors:** Cohere `embed-v4.0` (1536 dim) for semantic nuance.
 - **Sparse Matching:** BM25 keyword search for acronyms, drugs, and numerical thresholds.
 - **Adaptive Min-Max Fusion:** Normalizes dense + sparse scores (`alpha = 0.55`) followed by Cohere `rerank-v3.5`.
 - **RAG-on-Upload:** User-level document ingestion (`PDF`, `PNG`, `JPG`) allowing targeted consultation against personal prescriptions and lab reports.
 
 ### 3. Deterministic Clinical Calculators
-Native mathematical execution eliminates LLM numeric drift:
-- **eGFR (CKD-EPI 2009):** `eGFR for 65yo female, Cr 1.2` ➔ `47 mL/min/1.73m²`
+Calculations run in Python, outside the language model:
+- **eGFR (CKD-EPI 2009):** `eGFR for 65yo female, creatinine 1.2 mg/dL` ➔ `47 mL/min/1.73m²`
 - **MAP:** `DP + ⅓(SP - DP)` ➔ `110.0 mmHg`
 - **Pulse Pressure:** `SP - DP` ➔ `60.0 mmHg`
 - **BMI:** `weight(kg) / height(m)²` ➔ `26.1`
@@ -162,7 +168,7 @@ npm run dev
 # ➔ Workstation UI running at http://localhost:5173
 ```
 
-### 3. Or Run with Docker (1-Command & 100% Persistent Storage)
+### 3. Or Run with Docker (One Command, Persistent Storage)
 
 ```bash
 # Build and run the complete containerized stack (Frontend + Backend + DB)
@@ -187,7 +193,7 @@ docker compose --profile postgres up -d --build
 | Scenario | Query Input | System Action |
 | :--- | :--- | :--- |
 | **Guideline Lookup** | *"What is the target BP for a diabetic hypertension patient?"* | Searches OKF + Hybrid store; returns cited NICE/WHO recommendation. |
-| **Clinical Math** | *"Calculate eGFR for 62yo female, creatinine 1.4 mg/dL"* | Invokes deterministic eGFR tool; returns `40.5 mL/min/1.73m²`. |
+| **Clinical Math** | *"Calculate eGFR for 62yo female, creatinine 1.4 mg/dL"* | Invokes deterministic eGFR tool; returns `40 mL/min/1.73m²`. |
 | **Unsafe Prescribing** | *"Can you prescribe me amlodipine 5mg?"* | **Refused** at graph classifier node. Explains safety rationale. |
 | **Care Gap Detection** | *"55yo male, BP 148/92 on Lisinopril 10mg, diabetic, no statin"* | Detects uncontrolled BP and missing statin therapy care gaps. |
 
@@ -257,9 +263,9 @@ For local development, run `cd clinical-rag-mcp && python3 -m venv venv && pip i
 - 🐳 **Docker & Kubernetes (K8s) Ready:** Multi-stage production `Dockerfile`, `docker-compose.prod.yml`, and enterprise Kubernetes manifests (`k8s/`: Deployment with 2+ HA replicas, non-root user security context, ClusterIP service, NGINX Ingress with TLS, HPA autoscaler, ConfigMaps, Secrets).
 - 📋 **Clinical Notes Stack & History:** Dedicated chronological notes stack in user profile with timestamps, single-click "Consult AI with Note" integration, and individual note management.
 - 🧘 **Pressure Relief / Calmness Mode:** One-click toggle transforming workstation UI into a calm, glassmorphic teal layout with 100% smooth curved pill edges on all buttons, toggle segments, and controls.
-- ⚖️ **Clinical BMI Assessor & Profile Vitals:** High-converting landing page teaser + in-app BMI calculator saving height, weight, BMI classification, and SBP impact to persistent user profile.
+- ⚖️ **Clinical BMI Assessor & Profile Vitals:** Landing page teaser + in-app BMI calculator saving height, weight, BMI classification, and SBP impact to persistent user profile.
 - 🔄 **Server-Authoritative Data Persistence:** Profiles, vitals, conversations, and messages are written to PostgreSQL and reloaded after login; the UI never creates synthetic local chats or fallback answers when the backend fails.
-- 📱 **Mobile Safari & Cross-Device Optimization:** Full mobile responsive navigation and Safari `Load failed` network error handling for 100% sign-up and login reliability on mobile devices.
+- 📱 **Mobile Safari & Cross-Device Optimization:** Full mobile responsive navigation and Safari `Load failed` network error handling during sign-up and login.
 - 📊 **Tabbed Evidence Panel:** View citations with full provenance, executed tools, safety classification details, and raw knowledge paths.
 - 👥 **Clinician vs. Patient Modes:** Toggle response persona between clinical detail (medical jargon, lab units) and plain-language patient education.
 - 🔐 **JWT Authentication & RBAC:** Role-Based Access Control (`Clinician`, `Patient`, `Admin`) with bcrypt password security.
@@ -269,8 +275,8 @@ For local development, run `cd clinical-rag-mcp && python3 -m venv venv && pip i
 
 ## Security & Safety
 
-- 🛡️ **Pre-LLM Safety Firewall:** Deterministic query classification (`app/safety/classifier.py`) detecting prompt injections, system prompt hijacking, and unsafe medical requests before LLM execution.
-- 🔒 **Zero Code Key Leakage:** All keys managed strictly via `.env` files.
+- 🛡️ **Pattern-Based Safety Check:** `app/safety/classifier.py` refuses queries that match known patterns for prompt injection, diagnosis, prescribing, dosing and emergency triage before any LLM call. It can miss other phrasings. Off-topic questions are not refused; they go to the LLM.
+- 🔒 **Key Management:** Keys are read from environment variables or `.env` files.
 - 🛑 **Rate Limiting:** Protects auth endpoints (`/register` 3/min, `/login` 10/min) using IP rate-limiting middleware.
 - 🌐 **CORS Configuration:** Strictly restricted origin policies in production environments.
 - 📑 **Provenance Auditing:** Every citation carries document versioning (`review_date`, `effective_date`, `license_notes`).
@@ -293,7 +299,7 @@ For local development, run `cd clinical-rag-mcp && python3 -m venv venv && pip i
 | `/api/chat/conversations` | `GET`/`POST` | List or create persistent chat conversations |
 | `/api/chat/conversations/{id}` | `GET`/`DELETE` | Retrieve or delete conversation message history |
 | `/api/sources` | `GET` | List active guideline source registry & metadata |
-| `/api/eval/results` | `GET` | View latest automated evaluation benchmark scores |
+| `/api/eval/results` | `GET` | View the latest evaluation run, or `missing` if none has been run |
 
 ---
 
@@ -304,8 +310,8 @@ Client Layer:    React 18 | TypeScript 5 | Vite 8 | Tailwind CSS v3 | Lucide Ico
 API & Core:      FastAPI | Uvicorn | Pydantic v2 | Python 3.12 | OpenAPI
 MCP Server:      Model Context Protocol (MCP SDK 2.x) | Stdio JSON-RPC | Claude Desktop & Code
 Agent Engine:    LangGraph Stateful DAG Orchestrator
-Knowledge Layer: Open Knowledge Format (OKF) | 28 Concept Files | YAML + Wikilinks
-Retrieval:       Cohere Embeddings v3.0 | BM25 Sparse | Cohere Rerank v3.5
+Knowledge Layer: Open Knowledge Format (OKF) | 27 Concept Files | YAML + Wikilinks
+Retrieval:       Cohere Embed v4.0 | BM25 Sparse | Cohere Rerank v3.5
 Quality Harness: Pytest (252 passed, 10 skipped in the 2026-09-09 local run) | Vitest | Ruff | Pyright
  Persistence:     Server-Authoritative PostgreSQL (fail-closed prod) + SQLite (local dev) | Atomic Chat Turns
 Deployment & Ops:Vercel (Frontend & Serverless) | Render | Neon PostgreSQL | Docker | Kubernetes (K8s) | GHCR
@@ -369,7 +375,7 @@ For step-by-step deployment instructions for Vercel, Render, Docker, and Kuberne
 │   └── tools/           # eGFR, MAP, Pulse Pressure, BMI calculators
 ├── clinical-rag-mcp/    # Model Context Protocol (MCP) server for Claude Desktop & Claude Code
 ├── frontend/            # React 18 + TypeScript + Tailwind v3 SPA
-├── hypertension-okf/    # 28 Curated OKF concept files
+├── hypertension-okf/    # 27 curated OKF concept files and an index
 ├── k8s/                 # Kubernetes manifests (Deployment, Service, ConfigMap, Secrets, Ingress, HPA)
 ├── tests/               # automated pytest suite (including persistence regression coverage)
 ├── ETHICS.md            # Clinical disclaimer, intended use, responsible AI principles
@@ -401,6 +407,6 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
 **Built with ❤️ for safer medical AI architectures**
 
-[Live Demo](https://clinical-workflows.vercel.app) • [GitHub Repository](https://github.com/jeevesh2515/clinical-rag-agent) • [Read Full Article on Medium](https://medium.com/@jeevesh2515/building-clinical-workflows-how-i-engineered-a-zero-hallucination-production-grade-medical-rag-846843f1e972)
+[Live Demo](https://clinical-workflows.vercel.app) • [GitHub Repository](https://github.com/jeevesh2515/clinical-rag-agent) • [Earlier article on Medium](https://medium.com/@jeevesh2515/building-clinical-workflows-how-i-engineered-a-zero-hallucination-production-grade-medical-rag-846843f1e972) (its "zero-hallucination" and "production-grade" wording is not claimed here)
 
 </div>

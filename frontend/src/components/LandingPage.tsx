@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { Stethoscope } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 
@@ -8,58 +8,6 @@ interface LandingPageProps {
   currentUser?: any
   onGoToDashboard?: () => void
   onShowProfile?: () => void
-}
-
-function AnimatedCounter({ 
-  target, 
-  duration = 1500, 
-  decimals = 0, 
-  prefix = '', 
-  suffix = '',
-  startValue = 0
-}: { 
-  target: number
-  duration?: number
-  decimals?: number
-  prefix?: string
-  suffix?: string
-  startValue?: number
-}) {
-  const [count, setCount] = useState(startValue)
-  const elementRef = useRef<HTMLDivElement>(null)
-  const hasAnimated = useRef(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      const entry = entries[0]
-      if (entry.isIntersecting && !hasAnimated.current) {
-        hasAnimated.current = true
-        let startTimestamp: number | null = null
-        const step = (timestamp: number) => {
-          if (!startTimestamp) startTimestamp = timestamp
-          const progress = Math.min((timestamp - startTimestamp) / duration, 1)
-          const easeProgress = 1 - Math.pow(1 - progress, 3) // Cubic ease-out
-          setCount(startValue + easeProgress * (target - startValue))
-          if (progress < 1) {
-            window.requestAnimationFrame(step)
-          }
-        }
-        window.requestAnimationFrame(step)
-      }
-    }, { threshold: 0.1 })
-
-    if (elementRef.current) {
-      observer.observe(elementRef.current)
-    }
-
-    return () => observer.disconnect()
-  }, [target, duration, startValue])
-
-  return (
-    <div ref={elementRef} className="font-headline-xl text-4xl sm:text-6xl md:text-[72px] font-black leading-none">
-      {prefix}{count.toFixed(decimals)}{suffix}
-    </div>
-  )
 }
 
 export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDashboard, onShowProfile }: LandingPageProps) {
@@ -333,7 +281,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
                 <span className="text-brand-accent">Engineered</span> For Care.
               </h1>
               <p className="font-body-md text-sm sm:text-headline-md text-on-surface-variant dark:text-slate-400 max-w-lg border-l-4 border-outline-variant dark:border-slate-700 pl-4 sm:pl-6">
-                The definitive operating system for high-stakes medical AI. Deploy hybrid retrieval architectures with absolute safety guardrails and immutable provenance.
+                An educational prototype that answers hypertension guideline questions with cited sources, hybrid retrieval and safety checks. Not clinically validated, not a medical device, and not for patient care.
               </p>
               <div className="flex flex-col xs:flex-row flex-wrap gap-3 sm:gap-4 pt-2 sm:pt-4">
                 <button 
@@ -349,7 +297,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
                   onClick={() => window.open('https://github.com/jeevesh2515/clinical-rag-agent', '_blank')}
                   className="w-full xs:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-white dark:bg-slate-900 text-clinical-black dark:text-white text-xs sm:text-base border-2 border-clinical-black dark:border-white shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,0.15)] hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none dark:hover:shadow-none hover:bg-stone-100 dark:hover:bg-slate-850 active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all duration-150 uppercase font-bold tracking-wide flex items-center justify-center"
                 >
-                  View Whitepaper
+                  View on GitHub
                 </button>
               </div>
             </div>
@@ -357,14 +305,14 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
             <div className="relative parallax-element" data-speed="-0.03">
               {/* CORE_ENGINE_V3 Visual Block */}
               <div className="relative w-full aspect-square min-h-[360px] sm:min-h-[420px] border-2 border-clinical-black dark:border-white bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl neo-brutal-shadow dark:shadow-[8px_8px_0px_0px_rgba(255,255,255,1)] p-4 sm:p-6 scanline-effect overflow-hidden flex flex-col justify-between">
-                <div className="tipped-label dark:border-white dark:text-white text-[9px] sm:text-[10px]" style={{ right: '52px' }}>CORE_ENGINE_V3_LIVE</div>
+                <div className="tipped-label dark:border-white dark:text-white text-[9px] sm:text-[10px]" style={{ right: '52px' }}>EDUCATIONAL_PROTOTYPE</div>
                 
                 {/* Top Header */}
                 <div className="flex justify-between items-start shrink-0">
                   <div className="space-y-1">
                     <div className="w-8 sm:w-12 h-1 bg-brand-accent"></div>
-                    <div className="font-code-sm text-[9px] sm:text-[10px] text-on-surface-variant dark:text-slate-400">Uptime: 99.9999%</div>
-                    <div className="font-code-sm text-[9px] sm:text-[10px] text-on-surface-variant dark:text-slate-400">Lat: 24ms</div>
+                    <div className="font-code-sm text-[9px] sm:text-[10px] text-on-surface-variant dark:text-slate-400">Topic: hypertension</div>
+                    <div className="font-code-sm text-[9px] sm:text-[10px] text-on-surface-variant dark:text-slate-400">Data: synthetic scenarios</div>
                   </div>
                   <div className="text-right">
                     <span className="material-symbols-outlined text-brand-accent animate-pulse text-xl sm:text-2xl">monitoring</span>
@@ -383,12 +331,12 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
                 {/* Bottom Metric Cards */}
                 <div className="grid grid-cols-2 gap-2 sm:gap-3 shrink-0">
                   <div className="p-2 sm:p-2.5 border-2 border-clinical-black dark:border-slate-700 bg-white dark:bg-slate-950">
-                    <div className="text-[9px] sm:text-[10px] font-code-sm text-outline dark:text-slate-400 uppercase leading-none">Neural Integrity</div>
-                    <div className="text-sm sm:text-lg font-headline-md font-black leading-tight mt-1">98.4%</div>
+                    <div className="text-[9px] sm:text-[10px] font-code-sm text-outline dark:text-slate-400 uppercase leading-none">OKF Concepts</div>
+                    <div className="text-sm sm:text-lg font-headline-md font-black leading-tight mt-1">27</div>
                   </div>
                   <div className="p-2 sm:p-2.5 border-2 border-clinical-black dark:border-slate-700 bg-brand-accent text-white">
-                    <div className="text-[9px] sm:text-[10px] font-code-sm text-white/70 uppercase leading-none">Throughput</div>
-                    <div className="text-sm sm:text-lg font-headline-md font-black leading-tight mt-1">1.2GB/s</div>
+                    <div className="text-[9px] sm:text-[10px] font-code-sm text-white/70 uppercase leading-none">Golden Cases</div>
+                    <div className="text-sm sm:text-lg font-headline-md font-black leading-tight mt-1">55</div>
                   </div>
                 </div>
               </div>
@@ -416,10 +364,10 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
                   <div className="flex-1 space-y-3 sm:space-y-4">
                     <span className="material-symbols-outlined text-3xl sm:text-4xl text-brand-accent">layers</span>
                     <h3 className="font-headline-lg text-lg sm:text-headline-lg font-black uppercase text-clinical-black dark:text-white">Hybrid Retrieval</h3>
-                    <p className="text-on-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-body-md">Seamlessly merge vector-based semantic search with deterministic clinical coding (ICD-11, SNOMED CT) for zero-hallucination patient context extraction.</p>
+                    <p className="text-on-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-body-md">Combines vector search with BM25 keyword matching, so guideline questions can match on meaning and on exact terms.</p>
                     <div className="flex flex-wrap gap-2 pt-2 sm:pt-4">
-                      <span className="px-2 py-1 bg-surface-container-highest dark:bg-slate-950 border border-clinical-black dark:border-slate-700 font-code-sm text-[10px] sm:text-body-sm text-clinical-black dark:text-white">SNOMED_MAP</span>
-                      <span className="px-2 py-1 bg-surface-container-highest dark:bg-slate-950 border border-clinical-black dark:border-slate-700 font-code-sm text-[10px] sm:text-body-sm text-clinical-black dark:text-white">VECTOR_V4</span>
+                      <span className="px-2 py-1 bg-surface-container-highest dark:bg-slate-950 border border-clinical-black dark:border-slate-700 font-code-sm text-[10px] sm:text-body-sm text-clinical-black dark:text-white">BM25</span>
+                      <span className="px-2 py-1 bg-surface-container-highest dark:bg-slate-950 border border-clinical-black dark:border-slate-700 font-code-sm text-[10px] sm:text-body-sm text-clinical-black dark:text-white">DENSE_VECTORS</span>
                     </div>
                   </div>
                   <div className="w-full max-w-[260px] sm:w-72 h-56 sm:h-72 mx-auto sm:mx-0 bg-surface-container dark:bg-slate-950 rounded-sm border-2 border-clinical-black dark:border-slate-700 overflow-hidden relative shrink-0 group">
@@ -439,7 +387,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
                 <div className="space-y-3 sm:space-y-4">
                   <span className="material-symbols-outlined text-3xl sm:text-4xl text-clinical-black dark:text-amber-400">verified</span>
                   <h3 className="font-headline-lg text-lg sm:text-headline-lg font-black uppercase text-clinical-black dark:text-white">OKF Spine</h3>
-                  <p className="text-on-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-body-md">The Open Knowledge Framework ensures that every decision made by the system is tethered to validated medical literature.</p>
+                  <p className="text-on-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-body-md">27 curated Open Knowledge Format files hold the core hypertension facts, kept separate from open-ended retrieval.</p>
                 </div>
               </div>
 
@@ -449,7 +397,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
                 <div className="space-y-3 sm:space-y-4">
                   <span className="material-symbols-outlined text-3xl sm:text-4xl text-clinical-black dark:text-emerald-400">security</span>
                   <h3 className="font-headline-lg text-lg sm:text-headline-lg font-black uppercase text-clinical-black dark:text-white">Safety Guardrails</h3>
-                  <p className="text-on-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-body-md">Multi-layer verification protocols that prevent off-label advice and maintain strict clinical boundaries.</p>
+                  <p className="text-on-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-body-md">A triage step is designed to refuse emergency, unsafe and off-topic requests before the model answers.</p>
                 </div>
               </div>
 
@@ -458,18 +406,18 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
                 <div className="tipped-label bg-indigo-600 dark:bg-indigo-500 text-white dark:text-slate-950 border-indigo-600 dark:border-indigo-500 text-[9px] sm:text-[10px]">AUDIT_TRACE</div>
                 <div className="space-y-3 sm:space-y-4">
                   <span className="material-symbols-outlined text-3xl sm:text-4xl text-indigo-600 dark:text-indigo-400">menu_book</span>
-                  <h3 className="font-headline-lg text-lg sm:text-headline-lg font-black uppercase text-clinical-black dark:text-white">Full Provenance</h3>
-                  <p className="text-on-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-body-md">Complete chain of custody for every data point used in the clinical inference process.</p>
+                  <h3 className="font-headline-lg text-lg sm:text-headline-lg font-black uppercase text-clinical-black dark:text-white">Cited Sources</h3>
+                  <p className="text-on-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-body-md">Answers show their citations, so you can check each source yourself.</p>
                 </div>
               </div>
 
               {/* Real-Time Audit */}
               <div className="md:col-span-4 group p-5 sm:p-8 bg-clinical-black dark:bg-slate-900 text-white border-2 border-clinical-black dark:border-white shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] sm:shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] dark:shadow-[4px_4px_0px_0px_#ffffff] sm:dark:shadow-[6px_6px_0px_0px_#ffffff] hover:translate-x-1 hover:translate-y-1 transition-all reveal-right" style={{ transitionDelay: '500ms' }}>
-                <div className="tipped-label bg-white dark:bg-white text-clinical-black dark:text-slate-950 dark:border-white text-[9px] sm:text-[10px]">LIVE_SYNC</div>
+                <div className="tipped-label bg-white dark:bg-white text-clinical-black dark:text-slate-950 dark:border-white text-[9px] sm:text-[10px]">EVALS</div>
                 <div className="space-y-3 sm:space-y-4">
                   <span className="material-symbols-outlined text-3xl sm:text-4xl text-brand-accent">radar</span>
-                  <h3 className="font-headline-lg text-lg sm:text-headline-lg font-black uppercase text-white">Real-Time Audit</h3>
-                  <p className="text-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-body-md">Streaming monitoring of model drift and logic deviations with instant clinician alerting.</p>
+                  <h3 className="font-headline-lg text-lg sm:text-headline-lg font-black uppercase text-white">Golden Test Cases</h3>
+                  <p className="text-surface-variant dark:text-slate-300 font-body-md text-xs sm:text-body-md">55 written cases cover guideline questions, refusals, missing evidence, prompt injection, tool routing and workflows.</p>
                 </div>
               </div>
             </div>
@@ -784,7 +732,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
                         <span className="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400 font-code-sm">Zero Install</span>
                       </div>
                       <p className="text-[11px] sm:text-xs text-on-surface-variant dark:text-slate-400 leading-snug">
-                        uv auto-sandboxes tools in 30ms.
+                        uv installs what the server needs.
                       </p>
                     </div>
 
@@ -872,13 +820,13 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
             </div>
             <h2 className="font-headline-xl text-xl sm:text-4xl lg:text-[48px] font-black uppercase text-clinical-black dark:text-white mb-4 sm:mb-6">Experience the Protocol</h2>
             <p className="font-body-md text-xs sm:text-headline-md text-on-surface-variant dark:text-slate-400 mb-8 sm:mb-12 max-w-2xl mx-auto">
-              Enter the sandbox to test the Hybrid Retrieval engine against anonymized clinical datasets in real-time. Full HIPAA compliance simulated.
+              Sign in to try the assistant with synthetic scenarios. Do not enter real patient information.
             </p>
             <button 
               onClick={onLogin}
               className="group relative w-full sm:w-auto px-6 sm:px-12 py-4 sm:py-6 bg-brand-accent text-white font-headline-lg text-sm sm:text-headline-lg border-2 sm:border-4 border-clinical-black dark:border-white shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] sm:shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] sm:dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,1)] hover:translate-x-[4px] sm:hover:translate-x-[6px] hover:translate-y-[4px] sm:hover:translate-y-[6px] hover:shadow-none dark:hover:shadow-none hover:bg-brand-accent/90 active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all duration-150 flex items-center justify-center gap-2 sm:gap-4 mx-auto overflow-hidden max-w-full"
             >
-              <span className="relative z-10 uppercase tracking-widest font-bold">Launch Fidelity Simulator</span>
+              <span className="relative z-10 uppercase tracking-widest font-bold">Launch Demo</span>
               <span className="material-symbols-outlined relative z-10 group-hover:translate-x-2 transition-transform text-base sm:text-xl">arrow_forward_ios</span>
             </button>
           </div>
@@ -890,7 +838,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
             className="flex whitespace-nowrap gap-8 sm:gap-16"
             style={{ transform: `translate3d(-${scrollOffset * 0.4}px, 0px, 0px)` }}
           >
-            {Array(10).fill("CLINICAL RAG • OKF SPINE • ZERO HALLUCINATION • HIPAA COMPLIANT • CORE ENGINE V3").map((text, i) => (
+            {Array(10).fill("CLINICAL RAG • OKF SPINE • CITED SOURCES • EDUCATIONAL PROTOTYPE • NOT FOR PATIENT CARE").map((text, i) => (
               <span key={i} className="flex-shrink-0 font-bold">{text}</span>
             ))}
           </div>
@@ -899,19 +847,19 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
         {/* Stats Section */}
         <section className="grid grid-cols-1 md:grid-cols-3 border-b-2 sm:border-b-4 border-clinical-black dark:border-slate-800 transition-colors duration-300">
           <div className="p-8 sm:p-16 border-b-2 md:border-b-0 md:border-r-2 border-clinical-black dark:border-slate-850 flex flex-col items-center justify-center text-center space-y-2 sm:space-y-4">
-            <AnimatedCounter target={0.0} decimals={1} suffix="%" startValue={5.0} />
-            <div className="font-headline-md text-sm sm:text-headline-md uppercase font-bold text-clinical-black dark:text-white">Hallucination Rate</div>
-            <p className="font-body-sm text-xs sm:text-body-sm text-on-surface-variant dark:text-slate-400">Validated via Peer-Review Benchmarks</p>
+            <div className="font-headline-xl text-4xl sm:text-6xl md:text-[72px] font-black leading-none">27</div>
+            <div className="font-headline-md text-sm sm:text-headline-md uppercase font-bold text-clinical-black dark:text-white">Curated Concepts</div>
+            <p className="font-body-sm text-xs sm:text-body-sm text-on-surface-variant dark:text-slate-400">Hypertension knowledge files</p>
           </div>
           <div className="p-8 sm:p-16 border-b-2 md:border-b-0 md:border-r-2 border-clinical-black dark:border-slate-850 bg-clinical-black dark:bg-slate-900 text-white flex flex-col items-center justify-center text-center space-y-2 sm:space-y-4">
-            <AnimatedCounter target={400} decimals={0} suffix="ms" startValue={100} />
-            <div className="font-headline-md text-sm sm:text-headline-md uppercase font-bold">Inference Latency</div>
-            <p className="font-body-sm text-xs sm:text-body-sm text-surface-variant dark:text-slate-400">At 95th percentile system-wide</p>
+            <div className="font-headline-xl text-4xl sm:text-6xl md:text-[72px] font-black leading-none">55</div>
+            <div className="font-headline-md text-sm sm:text-headline-md uppercase font-bold">Golden Test Cases</div>
+            <p className="font-body-sm text-xs sm:text-body-sm text-surface-variant dark:text-slate-400">Synthetic evaluation set</p>
           </div>
           <div className="p-8 sm:p-16 flex flex-col items-center justify-center text-center space-y-2 sm:space-y-4">
-            <AnimatedCounter target={1.2} decimals={1} suffix="M+" startValue={0.0} />
-            <div className="font-headline-md text-sm sm:text-headline-md uppercase font-bold text-clinical-black dark:text-white">Cases Evaluated</div>
-            <p className="font-body-sm text-xs sm:text-body-sm text-on-surface-variant dark:text-slate-400">Across 14 tertiary care networks</p>
+            <div className="font-headline-xl text-4xl sm:text-6xl md:text-[72px] font-black leading-none">4</div>
+            <div className="font-headline-md text-sm sm:text-headline-md uppercase font-bold text-clinical-black dark:text-white">MCP Tools</div>
+            <p className="font-body-sm text-xs sm:text-body-sm text-on-surface-variant dark:text-slate-400">Three calculators and evidence search</p>
           </div>
         </section>
 
@@ -920,7 +868,7 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
           <div className="max-w-4xl mx-auto text-center space-y-4 sm:space-y-6 reveal-bottom">
             <h3 className="font-headline-xl text-xl sm:text-3xl lg:text-[40px] font-black uppercase text-clinical-black dark:text-white">Ready for the Next Step?</h3>
             <p className="text-on-surface-variant dark:text-slate-400 font-body-md text-xs sm:text-body-md max-w-lg mx-auto leading-relaxed border-l-4 border-brand-accent pl-4 text-left md:text-center md:border-l-0 md:pl-0">
-              Audit results verified. Select an action below to authenticate and enter the clinical dashboard or scroll back to review the guidelines.
+              Select an action below to authenticate and enter the clinical dashboard or scroll back to review the guidelines.
             </p>
             <div className="flex flex-col xs:flex-row flex-wrap justify-center gap-3 sm:gap-4 pt-4 sm:pt-6">
               <button 
@@ -956,10 +904,10 @@ export default function LandingPage({ onLogin, onRegister, currentUser, onGoToDa
               <span className="font-headline-md text-sm sm:text-headline-md font-bold text-clinical-black dark:text-white group-hover:text-brand-accent transition-colors uppercase tracking-tight">Clinical Workflows</span>
             </button>
             <p className="font-body-sm text-xs sm:text-body-sm text-on-surface-variant dark:text-slate-400">
-              Advancing patient outcomes through deterministic artificial intelligence. Engineered for professionals, by professionals.
+              An educational portfolio project. Not clinically validated and not a medical device.
             </p>
             <div className="font-code-sm text-[9px] sm:text-[10px] text-brand-accent border border-brand-accent inline-block px-2 py-1 font-bold">
-              HIPAA COMPLIANT STACK
+              NOT FOR PATIENT CARE
             </div>
           </div>
           <div className="space-y-3 sm:space-y-6">
